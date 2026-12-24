@@ -180,3 +180,37 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
+
+/* ADS / Aurora reference direction: a restrained gallery grid with one electric accent. */
+:root { --ink: #082f35; --ink-2: #0d4047; --ink-3: #14545a; --paper: #f3f0e8; --paper-2: #e4e0d6; --white: #fbfaf5; --accent: #8e1016; --line-l: rgba(8,47,53,.2); }
+body { background: var(--paper); color: var(--ink); }
+.nav { color: var(--ink) !important; mix-blend-mode: normal; border-bottom: 1px solid var(--line-l); background: rgba(243,240,232,.86); backdrop-filter: blur(14px); }
+.nav__logo :global(svg) { width: 142px; }
+.nav__links a { text-transform: uppercase; font-size: 10px; letter-spacing: .14em; }
+.nav__menu { border-color: var(--ink); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.hero { min-height: 92vh; padding-top: 92px; padding-bottom: 0; background: var(--paper); color: var(--ink); }
+.hero__bg { inset: auto 0 0; height: 46%; z-index: 0; }
+.hero__bg :global(.hero__img) { object-position: 50% 42%; filter: saturate(.75) contrast(1.1); transform: none; }
+.hero__veil { inset: auto 0 0; height: 46%; z-index: 1; background: linear-gradient(180deg, rgba(8,47,53,.1), rgba(8,47,53,.82)); }
+.hero__meta { color: var(--ink); border-top: 1px solid var(--line-l); padding-top: 14px; }
+.hero__title { position: relative; z-index: 3; align-self: start; padding-block: clamp(50px,8vh,105px) 32px; font-size: clamp(3.2rem, 11.8vw, 13.5rem); letter-spacing: -.07em; color: var(--ink); }
+.hero__title .row { gap: .11em; }
+.hero__title .r2 { padding-left: 11vw; }
+.hero__title .r3 { justify-content: flex-end; }
+.hero__title .pill { border: 1px solid var(--ink); border-radius: 2px; filter: saturate(.8); }
+.hero__title .pill--a { height: .7em; }
+.hero__title .pill--b { height: .62em; }
+.hero__title .pill--c { height: .72em; }
+.hero__foot { position: relative; z-index: 4; padding-block: 22px 28px; color: var(--white); }
+.hero__lede { color: var(--white); font-size: 14px; }
+.hero__card { border-radius: 0; border-color: rgba(251,250,247,.3); background: rgba(8,47,53,.45); }
+.hero__actions .btn--solid { background: var(--accent); color: var(--white); border-radius: 0; }
+.hero__actions .btn--ghost { border-radius: 0; border-color: var(--white); }
+.hero:after { content: '✦'; position: absolute; z-index: 4; right: 9%; top: 27%; color: var(--accent); font-size: clamp(3rem,6vw,7rem); line-height: 1; }
+.hero:before { content: 'A CREATIVE\A STUDIO FOR\A MODERN BRANDS.'; white-space: pre; position: absolute; z-index: 4; right: 6%; top: 18%; max-width: 110px; font: 10px/1.45 var(--f-mono); letter-spacing: .08em; }
+.section { border-top: 1px solid var(--line-l); }
+.light { background: var(--paper); }
+.display { color: var(--ink); }
+.sec-head { border-color: var(--line-l); }
+.btn--dark { background: var(--accent); border-radius: 0; }
+@media (max-width: 680px) { .hero { min-height: 100svh; } .hero__title { font-size: 14.6vw; padding-top: 72px; } .hero__title .r2 { padding-left: 0; } .hero:before { right: 5%; top: 17%; font-size: 8px; } .hero:after { right: 7%; top: 30%; } }
