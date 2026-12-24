@@ -1,8 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import Contact from '../components/sections/Contact.astro';
+import '../styles/redesign.css';
+import clients from '../data/clients.json';
+import { projects } from '../data/projects.js';
 import { Image } from 'astro:assets';
 import { img } from '../data/images.js';
 import { services, usps, facts, founder, team, socials, BOOKING_URL } from '../data/site.js';
+const photographs = import.meta.glob('../assets/projects/*/*.jpg', { eager: true });
+function photograph(slug, n) {
+  return photographs['../assets/projects/' + slug + '/' + String(n).padStart(2, '0') + '.jpg']?.default;
+}
 ---
 <Base>
   <header class="ads-nav"><a href="#top" class="ads-mark">ADS<span>/</span></a><nav><a href="#about">About</a><a href="#services">Capabilities</a><a href="#work">Selected work</a></nav><a class="ads-nav__cta" href={BOOKING_URL}>Start a project <span>↗</span></a></header>
@@ -15,7 +23,17 @@ import { services, usps, facts, founder, team, socials, BOOKING_URL } from '../d
     <section class="ads-why"><div class="ads-section-tag">/ 04 — WHY ATTITUDE</div><div class="ads-why__intro"><h2>GOOD WORK<br/><i>FEELS LIKE</i><br/>A GOOD IDEA.</h2><p>We stay small enough to care, sharp enough to challenge, and broad enough to take a brand from first thought to final frame.</p></div><div class="ads-why__grid">{usps.map((usp, i) => <article><span>0{i + 1}</span><h3>{usp.t}</h3><p>{usp.d}</p></article>)}</div></section>
     <section class="ads-studio" id="studio"><div class="ads-section-tag">/ 05 — THE STUDIO <span>14 PEOPLE · ONE POINT OF VIEW</span></div><div class="ads-studio__grid"><div><Image src={img.founder} alt={founder.name} widths={[500,800]} sizes="(min-width: 800px) 34vw, 100vw"/><p class="ads-portrait-label">{founder.name}<br/><span>{founder.role}</span></p></div><div><h2>PEOPLE WHO<br/><i>CARE</i> ABOUT<br/>THE DETAILS.</h2><p>{founder.bio}</p><div class="ads-team">{team.slice(0,8).map((member) => <span>{member.n}</span>)}</div></div></div></section>
     <section class="ads-contact" id="contact"><div class="ads-section-tag">/ 06 — LET'S CREATE</div><div class="ads-contact__grid"><h2>IDEAS<br/>INTO<br/><i>IMPACT.</i></h2><div><p>Have a brief, a bold idea, or just a feeling that something could be better?</p><a class="ads-contact__button" href={BOOKING_URL}>Start a project <span>↗</span></a><p class="ads-contact__small">hello@attitudedesignstudio.org<br/>Philippines · Singapore · Anywhere</p></div><div class="ads-contact__socials">{socials.map((social) => <a href={social.href} target="_blank" rel="noopener">{social.label} ↗</a>)}</div></div></section>
+    <section class="client-register"><h2>OUR CLIENTS / {clients.length} BRANDS & COUNTING</h2><div>{clients.map(client => <span>{client.name}</span>)}</div></section>
+    <section class="ads-work" id="archive"><div class="ads-section-tag">THE COMPLETE PROJECT ARCHIVE / {projects.length} BRANDS</div><div class="archive">{projects.map(project => <details><summary>{photograph(project.slug,project.cover) && <Image src={photograph(project.slug,project.cover)} alt={project.slug.replaceAll('-',' ')} width={800} loading="lazy"/>}<h3>{project.slug.replaceAll('-',' ')}</h3><p>{project.kind} / {project.count} photographs / Open collection +</p></summary><div class="archive-gallery">{Array.from({length:project.count},(_,i)=>i+1).map(n => photograph(project.slug,n) && <Image src={photograph(project.slug,n)} alt={`${project.slug.replaceAll('-',' ')} — photograph ${n}`} width={600} loading="lazy"/>)}</div></details>)}</div></section>
+    <section class="ads-studio"><div class="ads-section-tag">MEET THE COMPLETE TEAM</div><p>Each team handles a maximum of three clients, so you get dedicated strategists, creatives, and marketing specialists who work as an extension of your internal marketing team.</p><div class="ads-team">{team.map(member => <span>{member.n}<small>{member.r}</small></span>)}</div></section>
+    <Contact />
   </main>
   <footer class="ads-footer"><span>ATTITUDE DESIGN STUDIO®</span><span>CREATIVE MARKETING · BRANDING · DIGITAL</span><span>© 2026</span></footer>
 </Base>
+<script>
+import { initForm } from '../scripts/modules/form.js';
+initForm();
+document.querySelectorAll('a[href="#work"]').forEach(link => link.setAttribute('href','#archive'));
+document.querySelector('.ads-contact')?.remove();
+</script>
 <style>.ads-work figcaption{background:var(--ink)!important}</style>
