@@ -1,42 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/sections/Nav.astro';
-import Hero from '../components/sections/Hero.astro';
-import Clients from '../components/sections/Clients.astro';
-import About from '../components/sections/About.astro';
-import Services from '../components/sections/Services.astro';
-import Studio from '../components/sections/Studio.astro';
-import Projects from '../components/sections/Projects.astro';
-import Why from '../components/sections/Why.astro';
-import Contact from '../components/sections/Contact.astro';
-import Footer from '../components/sections/Footer.astro';
+import { Image } from 'astro:assets';
+import { img } from '../data/images.js';
+import { services, usps, facts, founder, team, socials, BOOKING_URL } from '../data/site.js';
 ---
 <Base>
-  <a href="#main" class="skip">Skip to content</a>
-  <Nav />
+  <header class="ads-nav"><a href="#top" class="ads-mark">ADS<span>/</span></a><nav><a href="#about">About</a><a href="#services">Capabilities</a><a href="#work">Selected work</a></nav><a class="ads-nav__cta" href={BOOKING_URL}>Start a project <span>↗</span></a></header>
   <main id="top">
-    <Hero />
-    <span id="main"></span>
-    <Clients />
-    <About />
-    <Services />
-    <Why />
-    <Studio />
-    <Projects />
-    <Contact />
+    <section class="ads-hero"><div class="ads-hero__top"><span>/ CRAFTING DIGITAL EXPERIENCES</span><span>A CREATIVE STUDIO<br/>FOR MODERN BRANDS.</span><span>EST. 2019</span></div><h1>ATTITUDE<span>.</span></h1><div class="ads-hero__sub"><p>Ideas that move<br/><em>people forward.</em></p><p>Creative marketing<br/>Brand systems<br/>Digital products</p></div><div class="ads-hero__visual"><Image src={img.heroMotion} alt="Abstract creative production scene" widths={[900,1400,1900]} sizes="100vw" loading="eager"/><div class="ads-hero__cross">✦</div><div class="ads-hero__caption">A different point of view<br/><span>Attitude Design Studio®</span></div></div></section>
+    <section class="ads-intro" id="about"><div class="ads-section-tag">/ 01 — ABOUT</div><div class="ads-intro__grid"><h2>A CREATIVE<br/><i>PARTNER</i> FOR<br/>BRANDS WITH<br/>SOMETHING TO SAY.</h2><div><p class="ads-lede">Attitude Design Studio is a creative and digital marketing agency that turns clear thinking into distinctive brand worlds.</p><p>We combine strategy, design, content, and technology to help businesses build a presence that stands out, connects, and grows. Every engagement is built around your brand—not a template.</p><a class="ads-arrow" href="#services">See what we do <span>→</span></a></div></div></section>
+    <section class="ads-facts"><div class="ads-facts__lead">NUMBERS<br/>THAT TELL<br/><i>OUR STORY.</i></div>{facts.map((fact) => <div class="ads-fact"><strong>{fact.value}</strong><span>{fact.label}</span></div>)}</section>
+    <section class="ads-services" id="services"><div class="ads-section-tag">/ 02 — CAPABILITIES <span>ALL UNDER ONE ROOF</span></div><div class="ads-services__head"><h2>BUILT FOR<br/><i>FORWARD MOTION.</i></h2><p>From a first logo to a full digital ecosystem, we make the pieces work as one.</p></div><div class="ads-service-grid">{services.map((service, i) => <article class="ads-service"><span class="ads-service__num">0{i + 1}</span><h3>{service.title}</h3><p>{service.body}</p><div class="ads-service__foot"><span>{service.tag}</span><b>↗</b></div></article>)}</div></section>
+    <section class="ads-work" id="work"><div class="ads-section-tag">/ 03 — SELECTED WORK <span>BRANDS · EXPERIENCES · IMPACT</span></div><div class="ads-work__grid"><div class="ads-work__feature"><Image src={img.introFood} alt="Attitude Design Studio campaign work" widths={[700,1000]} sizes="(min-width: 800px) 58vw, 100vw"/><div><span>01 / BRAND EXPERIENCE</span><h3>MAKE THE<br/>ORDINARY<br/><i>UNMISSABLE.</i></h3></div></div><div class="ads-work__stack"><figure><Image src={img.introCocktail} alt="Editorial production project" widths={[500,800]} sizes="(min-width: 800px) 30vw, 100vw"/><figcaption>02 / CONTENT PRODUCTION <b>↗</b></figcaption></figure><figure><Image src={img.pickup} alt="Digital product project" widths={[500,800]} sizes="(min-width: 800px) 30vw, 100vw"/><figcaption>03 / DIGITAL PRODUCTS <b>↗</b></figcaption></figure></div></div></section>
+    <section class="ads-why"><div class="ads-section-tag">/ 04 — WHY ATTITUDE</div><div class="ads-why__intro"><h2>GOOD WORK<br/><i>FEELS LIKE</i><br/>A GOOD IDEA.</h2><p>We stay small enough to care, sharp enough to challenge, and broad enough to take a brand from first thought to final frame.</p></div><div class="ads-why__grid">{usps.map((usp, i) => <article><span>0{i + 1}</span><h3>{usp.t}</h3><p>{usp.d}</p></article>)}</div></section>
+    <section class="ads-studio" id="studio"><div class="ads-section-tag">/ 05 — THE STUDIO <span>14 PEOPLE · ONE POINT OF VIEW</span></div><div class="ads-studio__grid"><div><Image src={img.founder} alt={founder.name} widths={[500,800]} sizes="(min-width: 800px) 34vw, 100vw"/><p class="ads-portrait-label">{founder.name}<br/><span>{founder.role}</span></p></div><div><h2>PEOPLE WHO<br/><i>CARE</i> ABOUT<br/>THE DETAILS.</h2><p>{founder.bio}</p><div class="ads-team">{team.slice(0,8).map((member) => <span>{member.n}</span>)}</div></div></div></section>
+    <section class="ads-contact" id="contact"><div class="ads-section-tag">/ 06 — LET'S CREATE</div><div class="ads-contact__grid"><h2>IDEAS<br/>INTO<br/><i>IMPACT.</i></h2><div><p>Have a brief, a bold idea, or just a feeling that something could be better?</p><a class="ads-contact__button" href={BOOKING_URL}>Start a project <span>↗</span></a><p class="ads-contact__small">hello@attitudedesignstudio.org<br/>Philippines · Singapore · Anywhere</p></div><div class="ads-contact__socials">{socials.map((social) => <a href={social.href} target="_blank" rel="noopener">{social.label} ↗</a>)}</div></div></section>
   </main>
-  <Footer />
+  <footer class="ads-footer"><span>ATTITUDE DESIGN STUDIO®</span><span>CREATIVE MARKETING · BRANDING · DIGITAL</span><span>© 2026</span></footer>
 </Base>
-
-<script>
-  import '../scripts/main.js';
-</script>
-
-<style>
-  .skip {
-    position: fixed; left: 16px; top: 16px; z-index: 200;
-    padding: 10px 16px; border-radius: 999px; background: var(--white); color: var(--ink);
-    font-size: var(--t-sm); transform: translateY(-200%); transition: transform .3s var(--ease);
-  }
-  .skip:focus { transform: none; }
-</style>
